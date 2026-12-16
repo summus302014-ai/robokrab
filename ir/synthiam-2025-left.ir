@@ -1,0 +1,10 @@
+Filetype: IR signals file
+Version: 1
+# Experimental Roboquad LEFT command captured from a physical remote.
+# Source: Synthiam community discussion, "RoboQuad Resurrection with ESP-32 and ARC" (Feb 2025).
+# This signal has NOT yet been tested on the user's white Roboquad.
+name: Synthiam_2025_Left
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 6966 931 744 3524 740 3525 712 963 739 910 713 947 715 947 742 919 744 911 735 937 742 3514 762 3509 743
