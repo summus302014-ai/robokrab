@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "project": "Roboquad Remote",
+  "target": {
+    "manufacturer": "WowWee",
+    "product": "Roboquad",
+    "model": "8039",
+    "model_status": "assumed_not_verified"
+  },
+  "status": "research",
+  "carrier_frequency_hz": null,
+  "protocol": null,
+  "commands": [],
+  "notes": [
+    "No IR command codes have been verified yet.",
+    "Do not fill this file with generic UP/DOWN/ON/OFF codes from unrelated remotes.",
+    "Confirm the robot model from its label or markings before treating this database as model-specific."
+  ]
+}
