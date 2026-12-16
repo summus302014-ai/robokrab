@@ -1,0 +1,10 @@
+Filetype: IR signals file
+Version: 1
+# Experimental Roboquad forward command.
+# Source: Flipper-IRDB, Toys/WowWee-RoboSapien/Roboquad/Roboquad.ir
+# The source labels this capture "Up". Compatibility with this exact robot is NOT verified.
+name: Forward_Up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7164 887 816 3525 818 3538 817 865 788 917 817 878 815 877 816 863 791 893 810 906 763 930 791 3565 790
