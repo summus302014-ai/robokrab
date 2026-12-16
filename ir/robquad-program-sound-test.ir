@@ -1,0 +1,28 @@
+Filetype: IR signals file
+Version: 1
+
+# Experimental Program Mode sound test.
+# Source: Flipper-IRDB Roboquad capture (original contributor marked captures untested).
+# Brain = Program button; Stop = pause when recorded in Program Mode; Play = Program Play.
+# Test only on a clear floor and be ready to stop the robot.
+
+#
+name: Brain
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7197 884 788 3581 764 3578 790 890 764 943 764 903 791 903 790 3564 764 929 764 929 791 889 789 917 791 55244 7325 903 785 3585 758 3571 757 949 758 3571 785 3571 758 948 758 908 786 909 784 884 809 922 758 922 733
+
+#
+name: Stop
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7247 875 788 3553 817 3518 810 891 817 867 812 891 817 879 814 878 789 904 788 917 791 890 785 908 788
+
+#
+name: Play
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7140 885 819 3525 817 3527 789 943 791 889 764 930 763 930 790 3566 764 904 815 3538 789 918 792 3538 788
