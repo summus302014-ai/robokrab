@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111b">
+  <title>RoboKrab Remote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">RK</span><span>RoboKrab <small>REMOTE STUDIO</small></span></a>
+      <div class="top-actions">
+        <span class="save-state" id="saveState">● проект не сохранён</span>
+        <button class="button ghost" id="importButton">Импорт</button>
+        <button class="button primary" id="exportButton">Экспорт проекта</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">ТВОЯ СЦЕНА · ТВОИ ПРАВИЛА</div>
+          <h1>Создай танец <span>робокраба.</span></h1>
+          <p>Загрузи музыку, расставь движения на таймлайне и собери собственную хореографию.</p>
+        </div>
+        <div class="robot-card" aria-label="RoboKrab">
+          <div class="robot-glow"></div>
+          <div class="crab">🦀</div>
+          <div class="robot-caption">ROBOQUAD · DANCE LAB</div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel command-panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow">БИБЛИОТЕКА</span><h2>Движения</h2></div>
+            <button class="icon-button" id="addCommandButton" title="Добавить своё движение">＋</button>
+          </div>
+          <p class="muted small">Нажми на движение, чтобы добавить его в выбранный момент песни.</p>
+          <div class="command-list" id="commandList"></div>
+          <div class="notice"><strong>Пока режим редактора</strong><br>Команды здесь — метки хореографии. Отправка ИК-сигналов появится после проверки протокола Roboquad.</div>
+        </aside>
+
+        <section class="panel editor-panel">
+          <div class="panel-heading song-heading">
+            <div><span class="eyebrow">ТВОЙ ТРЕК</span><h2 id="songTitle">Новая композиция</h2></div>
+            <label class="button ghost upload-button" for="audioFile">＋ Загрузить MP3</label>
+            <input id="audioFile" type="file" accept="audio/*" hidden>
+          </div>
+          <div class="audio-box" id="audioBox">
+            <div class="disc">♫</div>
+            <div class="audio-info"><strong>Музыка ещё не добавлена</strong><span>Выбери аудиофайл с устройства</span></div>
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+
+          <div class="transport">
+            <button class="play-button" id="playButton" aria-label="Воспроизвести">▶</button>
+            <div class="time-readout"><strong id="currentTime">00:00</strong><span> / </span><span id="totalTime">00:00</span></div>
+            <div class="transport-spacer"></div>
+            <button class="button ghost compact" id="backButton">−5 сек</button>
+            <button class="button ghost compact" id="forwardButton">+5 сек</button>
+          </div>
+
+          <div class="timeline-toolbar">
+            <div><span class="eyebrow">ХОРЕОГРАФИЯ</span><h3>Таймлайн</h3></div>
+            <div class="zoom-label">ТОЧКА ДОБАВЛЕНИЯ <strong id="cursorTime">00:00</strong></div>
+          </div>
+          <div class="timeline-wrap">
+            <div class="ruler" id="ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+            <div class="track" id="track">
+              <div class="track-empty" id="trackEmpty">добавляй движения из библиотеки слева</div>
+              <div class="playhead" id="playhead"></div>
+            </div>
+          </div>
+          <div class="timeline-footer">
+            <span class="muted small">Нажми на таймлайн, чтобы выбрать момент</span>
+            <button class="text-button" id="clearButton">Очистить танец</button>
+          </div>
+          <div class="selected-event" id="selectedEvent">
+            <span class="muted small">Выбери блок на таймлайне, чтобы изменить или удалить его.</span>
+          </div>
+        </section>
+      </section>
+      <footer>ROBOКRAB REMOTE <span>·</span> ранняя версия редактора · ИК-управление пока не подключено</footer>
+    </main>
+  </div>
+
+  <dialog id="commandDialog">
+    <form method="dialog" id="commandForm">
+      <div class="dialog-top"><div><span class="eyebrow">СВОЯ КОМАНДА</span><h2>Новое движение</h2></div><button class="icon-button" value="cancel">×</button></div>
+      <label for="commandName">Название</label>
+      <input id="commandName" maxlength="28" placeholder="Например, поворот налево" required>
+      <label for="commandEmoji">Значок</label>
+      <input id="commandEmoji" maxlength="4" value="✨">
+      <div class="dialog-actions"><button class="button ghost" value="cancel">Отмена</button><button class="button primary" id="saveCommandButton" value="default">Добавить</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
