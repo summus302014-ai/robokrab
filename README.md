@@ -1,44 +1,38 @@
-# Roboquad Remote 🦀
+# RoboKrab Remote 🦀
 
-An experimental, community-built infrared command database and dance-control project for the **WowWee Roboquad** (model 8039 is the current working assumption, not yet verified).
+An experimental Android app and research project for the **WowWee Roboquad** with a phone's built-in infrared transmitter and music-synchronized dances.
 
-## Project goals
+## Current stage: Android IR diagnostics
 
-- Identify the exact Roboquad model and infrared protocol.
-- Collect verified commands from the original remote.
-- Document signal format, carrier frequency, timing, and repeat behavior.
-- Build reusable dance sequences from confirmed movements.
-- Explore sending commands from an Android phone with a built-in IR blaster.
+The first app screen checks whether Android exposes a Consumer IR transmitter and, if available, reports supported carrier-frequency ranges. It deliberately does not transmit guessed commands.
 
-## Current status
+## Build
 
-**Research stage — no Roboquad IR command has been verified yet.**
+Open this repository in Android Studio and allow Gradle sync. The app module is `app`.
 
-The labels `UP`, `DOWN`, `ON`, `OFF`, `RED`, `GREEN`, `BLUE`, and `WARM` seen in a generic remote app did not control the robot. They must not be treated as Roboquad commands.
+- Application ID: `com.robokrab.remote`
+- Minimum Android version: Android 6.0 (API 23)
+- Compile SDK: 35
+- Version: 0.1.0
 
-The Xiaomi 14T has a built-in IR blaster, so it may be able to transmit signals. The app's "Learning" screen asks for a separate receiver; the phone's IR blaster is a transmitter and cannot be assumed to receive signals from the original remote.
+## Project roadmap
 
-## Repository layout
+1. Check whether Xiaomi 14T exposes Android's Consumer IR API.
+2. Identify the exact Roboquad model and infrared protocol.
+3. Capture or obtain verified commands from the original remote.
+4. Add safe single-command testing.
+5. Build a custom remote layout.
+6. Add MP3 import and a music timeline for choreographies.
+7. Synchronize playback and verified IR commands.
 
-- `database/roboquad-8039.json` — verified command database (currently empty).
-- `docs/protocol.md` — protocol research notes and verification rules.
-- `docs/android-testing.md` — safe phone-based testing plan.
-- `macros/dance-example.json` — a choreography outline, not yet an app-importable macro.
+## Important
 
-## Important data rule
+- Model 8039 is only a working assumption until the robot or remote label confirms it.
+- No IR command codes or carrier frequency are considered verified yet.
+- Do not add guessed signals to the command database.
+- Android Consumer IR works only on compatible devices that expose the system API.
 
-Never add guessed or invented IR codes. A command belongs in the database only after its signal has been captured with suitable receiving hardware or obtained from a trustworthy, model-specific source and then tested on the robot.
+## Research notes
 
-## Contributing
-
-For every captured command, record:
-
-1. Robot model and remote model/revision.
-2. Human-readable action.
-3. Protocol name, if identified.
-4. Carrier frequency.
-5. Raw timings or decoded address/command fields.
-6. Capture source and test result.
-7. Whether the robot responded consistently.
-
-See [protocol notes](docs/protocol.md) before adding signals.
+- [Protocol research](docs/protocol.md)
+- [Android testing notes](docs/android-testing.md)
