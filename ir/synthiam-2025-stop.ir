@@ -1,0 +1,10 @@
+Filetype: IR signals file
+Version: 1
+# Experimental Roboquad STOP command captured from a physical remote.
+# Source: Synthiam community discussion, "RoboQuad Resurrection with ESP-32 and ARC" (Feb 2025).
+# This signal has NOT yet been tested on the user's white Roboquad.
+name: Synthiam_2025_Stop
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7053 900 759 3521 743 3516 757 912 740 912 760 911 742 923 739 924 739 902 760 911 740 908 715 948 741
