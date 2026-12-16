@@ -1,0 +1,13 @@
+Filetype: IR signals file
+Version: 1
+
+#
+# Roboquad - Roar (Aggression, Shift-Green)
+# Source: Flipper-IRDB / Toys/WowWee-RoboSapien/Roboquad/Roboquad.ir
+# Raw capture, 38 kHz
+#
+name: Roboquad_Roar
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7165 863 810 3554 818 3524 818 890 786 3538 849 3506 850 849 843 849 790 916 790 889 788 918 791 878 813
