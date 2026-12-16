@@ -1,38 +1,40 @@
 # RoboKrab Remote 🦀
 
-An experimental Android app and research project for the **WowWee Roboquad** with a phone's built-in infrared transmitter and music-synchronized dances.
+A browser-based dance editor and research project for the **WowWee Roboquad**.
 
-## Current stage: Android IR diagnostics
+## Current stage: web choreography editor
 
-The first app screen checks whether Android exposes a Consumer IR transmitter and, if available, reports supported carrier-frequency ranges. It deliberately does not transmit guessed commands.
+The first web version lets you:
+- load an audio file from your device and play/pause it;
+- place choreography markers on a timeline;
+- create custom movement labels;
+- adjust event time and duration;
+- save the current project in browser storage;
+- import and export RoboKrab project JSON.
 
-## Build
+**Important:** this version is an editor/prototype only. It does not send infrared commands to the robot. Browser support for a phone's built-in IR blaster is not provided by standard web APIs, so a separate compatible bridge or native app will be needed for real robot control.
 
-Open this repository in Android Studio and allow Gradle sync. The app module is `app`.
+## Open locally
 
-- Application ID: `com.robokrab.remote`
-- Minimum Android version: Android 6.0 (API 23)
-- Compile SDK: 35
-- Version: 0.1.0
+Open `web/index.html` in a modern browser. No build tools or Android Studio are required.
+
+## Publish with GitHub Pages
+
+In the repository, open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then save. The root `index.html` redirects to the editor in `web/`.
 
 ## Project roadmap
 
-1. Check whether Xiaomi 14T exposes Android's Consumer IR API.
+1. Finish the browser-based choreography editor.
 2. Identify the exact Roboquad model and infrared protocol.
 3. Capture or obtain verified commands from the original remote.
-4. Add safe single-command testing.
-5. Build a custom remote layout.
-6. Add MP3 import and a music timeline for choreographies.
-7. Synchronize playback and verified IR commands.
-
-## Important
-
-- Model 8039 is only a working assumption until the robot or remote label confirms it.
-- No IR command codes or carrier frequency are considered verified yet.
-- Do not add guessed signals to the command database.
-- Android Consumer IR works only on compatible devices that expose the system API.
+4. Determine a safe way to transmit verified IR commands from the Xiaomi 14T.
+5. Connect playback events to real robot commands.
 
 ## Research notes
 
 - [Protocol research](docs/protocol.md)
 - [Android testing notes](docs/android-testing.md)
+
+## Data rule
+
+Never add guessed or invented IR codes. Model 8039 remains an unverified working assumption until confirmed from the robot or remote label.
