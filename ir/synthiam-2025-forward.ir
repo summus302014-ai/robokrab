@@ -1,0 +1,10 @@
+Filetype: IR signals file
+Version: 1
+# Experimental Roboquad forward command captured from a physical remote.
+# Source: Synthiam community discussion, "RoboQuad Resurrection with ESP-32 and ARC" (Feb 2025).
+# This signal has NOT yet been tested on the user's white Roboquad.
+name: Synthiam_2025_Fwd
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 6972 905 744 3521 742 3525 760 911 743 923 739 903 760 923 739 897 765 906 744 905 757 902 761 3510 713
