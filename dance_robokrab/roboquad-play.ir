@@ -1,0 +1,10 @@
+Filetype: IR signals file
+Version: 1
+# Candidate command from Flipper-IRDB Roboquad capture.
+# The remote button is named "Play". It may start the robot's stored
+# movement program; it is NOT known to play an external music file.
+name: Play
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7140 885 819 3525 817 3527 789 943 791 889 764 930 763 930 790 3566 764 904 815 3538 789 918 792 3538 788
