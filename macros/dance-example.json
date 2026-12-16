@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "First Roboquad Dance - choreography outline",
+  "status": "not_executable_yet",
+  "description": "A placeholder sequence to turn into an app macro after individual Roboquad commands are verified.",
+  "steps": [
+    {
+      "action": "WAIT_FOR_VERIFIED_COMMAND",
+      "label": "start pose",
+      "duration_ms": 500
+    },
+    {
+      "action": "WAIT_FOR_VERIFIED_COMMAND",
+      "label": "move left",
+      "duration_ms": 700
+    },
+    {
+      "action": "WAIT_FOR_VERIFIED_COMMAND",
+      "label": "move right",
+      "duration_ms": 700
+    },
+    {
+      "action": "WAIT_FOR_VERIFIED_COMMAND",
+      "label": "turn",
+      "duration_ms": 800
+    },
+    {
+      "action": "WAIT_FOR_VERIFIED_COMMAND",
+      "label": "finish pose",
+      "duration_ms": 1000
+    }
+  ],
+  "notes": [
+    "This is choreography planning only, not an app-importable macro.",
+    "Replace placeholders only with commands verified on the physical robot.",
+    "The final macro format must be adapted to the remote app's documented import schema."
+  ]
+}
